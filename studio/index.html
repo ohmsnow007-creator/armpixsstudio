@@ -2373,7 +2373,7 @@
       msgEn: 'Dear {customer},\nPlease find attached {doc} No. {no} from {company}.\nEvent: {eventDate} {eventTime}\nVenue: {venue}\nTotal: THB {total}\nDeposit {depPct}%: THB {deposit}\nFor any questions, please call {phone}. Thank you.'
     },
     sheetL: {}, sheetLEn: {}, ui: {}, delivDays: '14',
-    lineBot: { on: true, newJob: true, change: true, morning: true, hour: 8, deliv: true, unpaid: true, empty: false, oaId: '@155foeqj',
+    lineBot: { on: true, newJob: true, change: true, morning: true, hour: 8, deliv: true, unpaid: true, empty: false, oaId: '',
       showVenue: true, showTeam: true, showPhone: false, showNote: false, showBy: true,
       tplNew: '🆕 งานใหม่ {จำนวน} งาน', tplCancel: '❌ ยกเลิกงาน {จำนวน} งาน', tplMove: '🔁 เลื่อนวัน/เวลา {จำนวน} งาน',
       tplMorning: '☀️ อรุณสวัสดิ์ {ร้าน}\n{วันนี้}',
@@ -6347,7 +6347,7 @@
   // The LINE token is a GitHub secret only; the app just asks GitHub to run the bot and reads the result.
   var LB_WF = '/actions/workflows/line-notify.yml', lbBusy = null, lbLast = lsGet('armpixs.bill33suite.lbLast', null);
   function lineCfg() { var c = merge(DEFAULTS.lineBot, S.lineBot); c.hour = [7, 8, 9, 10, 11].indexOf(+c.hour) >= 0 ? +c.hour : 8; return c; }
-  function lbFriendUrl() { return 'https://line.me/R/ti/p/' + encodeURIComponent(lineCfg().oaId || '@155foeqj').replace('%40', '@'); }
+  function lbFriendUrl() { return 'https://line.me/R/ti/p/' + encodeURIComponent(lineCfg().oaId || '').replace('%40', '@'); }
   function lbActionsUrl() { return syncOn() ? 'https://github.com/' + esc(SY.cfg.owner) + '/' + esc(SY.cfg.repo) + '/actions/workflows/line-notify.yml' : ''; }
   function lineSectionHTML() {
     var c = lineCfg(), qr = '';
@@ -7116,7 +7116,7 @@
   }, 2500);
 
   // ================= auto-update (home-screen apps can't be refreshed by hand) =================
-  var BUILD = '01b60bd4c3a1';
+  var BUILD = '6e8e2040f149';
   function safeToReload() {
     return ['jobModal', 'payModal', 'msgModal', 'custModal', 'devModal', 'joinModal', 'lockModal', 'searchModal', 'shareModal', 'histModal', 'modal'].every(function (id) { return !$(id) || $(id).hidden; }) &&
       $('settings').hidden && !(typeof anyDirty === 'function' && syncOn() && anyDirty());
